@@ -1,0 +1,47 @@
+[project]
+name = "mem0-selfhost"
+version = "0.1.0"
+description = "Local mem0 API server with pgvector, Neo4j, an OpenAI-compatible LLM gateway and Ollama embeddings"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mem0ai==0.1.117",
+    "psycopg[binary,pool]>=3.2,<4",
+    "neo4j>=5.23.1",
+    "langchain-neo4j>=0.4.0",
+    "rank-bm25>=0.2.2",
+    "ollama>=0.4,<1",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-dotenv>=1.0",
+    "pydantic>=2.7",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14",
+    "bandit>=1.8",
+]
+
+[tool.uv]
+# Not a distributable package: the app is a single server/main.py module.
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["data", "history", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# server/main.py is vendored from the upstream mem0 API server; keep the diff
+# against upstream reviewable rather than restyling it. Real errors (E, F) still
+# apply; typing modernization and import sorting would add diff noise.
+"server/main.py" = ["E501", "B008", "I001", "B904", "UP006", "UP035", "UP045"]
+
+[tool.bandit]
+exclude_dirs = [".venv", "data", "history", "certs"]
+# B105/B106/B107: local-only dev credentials in server/main.py defaults.
+# B310: urllib to a loopback service in the MCP bridge.
+skips = ["B105", "B106", "B107", "B310"]

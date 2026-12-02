@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mem0": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["/path/to/mem0-deploy/mcp/mem0_server.py"],
+      "env": { "MEM0_URL": "http://127.0.0.1:8888" }
+    }
+  }
+}

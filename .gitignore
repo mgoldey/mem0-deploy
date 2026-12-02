@@ -1,0 +1,17 @@
+.env
+.env.local
+certs/*
+!certs/.gitkeep
+history/
+data/
+*.db
+__pycache__/
+*.pyc
+.DS_Store
+.remember/
+
+# uv / tooling caches
+.venv/
+.ruff_cache/
+.bandit/
+*.egg-info/
